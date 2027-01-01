@@ -5259,7 +5259,7 @@
           canvas.width = Math.floor(vp.width * dpr);
           canvas.height = Math.floor(vp.height * dpr);
           canvas.style.width = Math.floor(vp.width) + "px";
-          canvas.style.height = Math.floor(vp.height) + "px";
+          canvas.style.height = "auto";
 
           const ctx = canvas.getContext("2d");
           ctx.scale(dpr, dpr);
