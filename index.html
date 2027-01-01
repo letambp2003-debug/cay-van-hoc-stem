@@ -983,6 +983,251 @@
       line-height: 1.45;
     }
 
+
+    /* Khu vực Xem / Ẩn nội dung đầy đủ tác phẩm (Bản chữ + Trang gốc SGK) */
+    .fullwork-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--border);
+    }
+    .btn-view-fullwork {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-text) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-view-fullwork:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-hide-fullwork {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF1F0;
+      color: #A61D24;
+      border: 1.5px solid #E89A96;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-hide-fullwork:hover { background: #FFE2DF; }
+    .fullwork-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .fullwork-panel {
+      display: none;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+    .fullwork-panel.open { display: block; }
+    .fullwork-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--accent-bg);
+      border-bottom: 1.5px solid var(--border);
+    }
+    .fullwork-head-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+    .fullwork-head-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .fullwork-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .fw-tab {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .fw-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .fullwork-body {
+      padding: 16px;
+    }
+    .fw-verbatim-box {
+      background: #FFFEFA;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+    .fw-verbatim-source {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .fw-verbatim-text {
+      font-family: var(--font-quote);
+      font-size: 1.18rem;
+      line-height: 1.85;
+      color: var(--ink);
+      white-space: pre-wrap;
+      font-weight: 600;
+    }
+    .fw-verbatim-text.prose-mode {
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      line-height: 1.75;
+      font-weight: 400;
+    }
+    /* Trình đọc trang SGK gốc tích hợp PDF.js */
+    .sgk-pdf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .sgk-pdf-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .sgk-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sgk-btn:hover:not(:disabled) {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .sgk-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .sgk-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .sgk-page-select {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .sgk-pdf-stage {
+      background: #ECE7DC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 260px;
+      max-height: 760px;
+      overflow: auto;
+      text-align: center;
+    }
+    .sgk-pdf-status {
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .sgk-page-wrap {
+      margin: 0 auto 14px;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .sgk-page-wrap canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      background: #fff;
+    }
+    .sgk-page-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .fullwork-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+    }
+
     .ap-item strong {
       display: block;
       color: var(--accent-text);
@@ -4081,6 +4326,564 @@
       ]
     };
 
+
+    // =========================================================================
+    // 3C. BẢN ĐỒ TRANG SGK GỐC (6 TẬP KNTT 10–11–12) & NGUYÊN VĂN TÁC PHẨM
+    // =========================================================================
+    const WORK_SGK_PDF = {
+      "Truyện về các vị thần sáng tạo thế giới": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 11,
+        "to": 14
+      },
+      "Chuyện chức Phán sự đền Tản Viên": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 15,
+        "to": 20
+      },
+      "Chữ người tử tù (Nguyễn Tuân)": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 21,
+        "to": 27
+      },
+      "Mùa xuân chín": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 50,
+        "to": 52
+      },
+      "Bản hoà âm ngôn từ trong Tiếng thu của Lưu Trọng Lư": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 53,
+        "to": 58
+      },
+      "Cánh đồng (Ngân Hoa)": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 71,
+        "to": 71
+      },
+      "Hiền tài là nguyên khí của quốc gia": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 74,
+        "to": 76
+      },
+      "Chữ bầu lên nhà thơ (Lê Đạt)": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 82,
+        "to": 85
+      },
+      "Thế giới mạng & tôi (Nguyễn Thị Hậu)": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 95,
+        "to": 96
+      },
+      "Đăm Săn đi bắt Nữ Thần Mặt Trời": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 105,
+        "to": 111
+      },
+      "Xuý Vân giả dại (Chèo Kim Nham)": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 127,
+        "to": 131
+      },
+      "Huyện đường (Tuồng Nghêu, Sò, Ốc, Hến)": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 132,
+        "to": 136
+      },
+      "Múa rối nước – hiện đại soi bóng tiền nhân (Phạm Thuỳ Dung)": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 137,
+        "to": 139
+      },
+      "Hồn thiêng đưa đường (Trích tuồng Sơn Hậu)": {
+        "file": "VAN10-T1.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 1 (KNTT)",
+        "from": 152,
+        "to": 155
+      },
+      "Bình Ngô đại cáo": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 11,
+        "to": 21
+      },
+      "Bảo kính cảnh giới (Bài 43 – Cảnh ngày hè)": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 22,
+        "to": 23
+      },
+      "Dục Thuý sơn (Núi Dục Thuý)": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 24,
+        "to": 25
+      },
+      "Ngôn chí (Bài 3)": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 34,
+        "to": 34
+      },
+      "Bạch Đằng hải khẩu (Cửa biển Bạch Đằng)": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 35,
+        "to": 36
+      },
+      "Dưới bóng hoàng lan (Thạch Lam)": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 46,
+        "to": 52
+      },
+      "Con khướu sổ lồng (Nguyễn Quang Sáng)": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 70,
+        "to": 72
+      },
+      "Sự sống và cái chết": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 75,
+        "to": 77
+      },
+      "Nghệ thuật truyền thống của người Việt": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 78,
+        "to": 83
+      },
+      "Phục hồi tầng ozone: Thành công hiếm hoi của nỗ lực toàn cầu (Lê My)": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 84,
+        "to": 88
+      },
+      "Một đời như kẻ tìm đường (Phan Văn Trường)": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 107,
+        "to": 110
+      },
+      "Mãi mãi tuổi hai mươi": {
+        "file": "VAN10-T2.pdf",
+        "label": "SGK Ngữ văn 10 – Tập 2 (KNTT)",
+        "from": 121,
+        "to": 123
+      },
+      "Vợ nhặt": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 12,
+        "to": 22
+      },
+      "Chí Phèo": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 23,
+        "to": 35
+      },
+      "Cải ơi!": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 48,
+        "to": 53
+      },
+      "Nhớ đồng (Tố Hữu)": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 56,
+        "to": 58
+      },
+      "Tràng giang": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 59,
+        "to": 60
+      },
+      "Thời gian": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 74,
+        "to": 74
+      },
+      "Cầu hiền chiếu (Chiếu cầu hiền)": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 76,
+        "to": 78
+      },
+      "Một thời đại trong thi ca (Hoài Thanh)": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 85,
+        "to": 88
+      },
+      "Tiếp xúc với tác phẩm": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 98,
+        "to": 100
+      },
+      "Lời tiễn dặn (Tiễn dặn người yêu)": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 102,
+        "to": 106
+      },
+      "Dương phụ hành": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 107,
+        "to": 109
+      },
+      "Thuyền và biển": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 110,
+        "to": 111
+      },
+      "Nàng Ờm nhắn nhủ (Truyện thơ dân tộc Mường)": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 122,
+        "to": 124
+      },
+      "Vĩnh biệt Cửu Trùng Đài (Nguyễn Huy Tưởng)": {
+        "file": "VAN11-T1.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 1 (KNTT)",
+        "from": 132,
+        "to": 141
+      },
+      "Truyện Kiều (Trao duyên & Chí khí anh hùng)": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 14,
+        "to": 16,
+        "extraPages": [
+          29
+        ]
+      },
+      "Độc Tiểu Thanh kí": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 17,
+        "to": 19
+      },
+      "Mộng đắc thái liên (Mơ đi hái sen)": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 30,
+        "to": 32
+      },
+      "Ai đã đặt tên cho dòng sông?": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 35,
+        "to": 40
+      },
+      "Cà Mau quê xứ (Trần Tuấn)": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 45,
+        "to": 50
+      },
+      "Cây diêm cuối cùng (Cao Huy Thuần)": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 60,
+        "to": 63
+      },
+      "Nữ phóng viên đầu tiên (Trần Nhật Vy) & Pa-ra-lim-pích (Huy Đăng)": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 66,
+        "to": 70,
+        "extraPages": [
+          75,
+          76,
+          77
+        ]
+      },
+      "Ca nhạc ở Miệt Vườn": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 89,
+        "to": 92
+      },
+      "Bài ca ngất ngưởng": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 95,
+        "to": 98
+      },
+      "Văn tế nghĩa sĩ Cần Giuộc": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 99,
+        "to": 106
+      },
+      "“Làm việc” cũng là “làm người”! (Giản Tư Trung)": {
+        "file": "VAN11-T2.pdf",
+        "label": "SGK Ngữ văn 11 – Tập 2 (KNTT)",
+        "from": 120,
+        "to": 121
+      },
+      "Xuân Tóc Đỏ cứu quốc (Trích Số đỏ)": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 11,
+        "to": 18
+      },
+      "Mùa lá rụng trong vườn": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 19,
+        "to": 25
+      },
+      "Cảm hoài (Nỗi lòng)": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 42,
+        "to": 43
+      },
+      "Tây Tiến": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 44,
+        "to": 47
+      },
+      "Đàn ghi ta của Lor-ca": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 48,
+        "to": 50
+      },
+      "Nhìn về vốn văn hoá dân tộc (Trần Đình Hượu)": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 64,
+        "to": 67
+      },
+      "Năng lực sáng tạo": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 68,
+        "to": 71
+      },
+      "Mấy ý nghĩ về thơ (Nguyễn Đình Thi)": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 72,
+        "to": 77
+      },
+      "Cảm hứng và sáng tạo (Nguyễn Trần Bạt)": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 89,
+        "to": 91
+      },
+      "Hải khẩu linh từ (Đền thiêng cửa bể)": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 94,
+        "to": 105
+      },
+      "Muối của rừng": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 106,
+        "to": 113
+      },
+      "Bến trần gian (Lưu Sơn Minh)": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 124,
+        "to": 129
+      },
+      "Giấu của (Trích hài kịch Quẫn – Lộng Chương)": {
+        "file": "VAN12-T1.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 1 (KNTT)",
+        "from": 140,
+        "to": 145
+      },
+      "Tuyên ngôn Độc lập": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 13,
+        "to": 17
+      },
+      "Mộ (Chiều tối) & Nguyên tiêu (Rằm tháng Giêng)": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 18,
+        "to": 20
+      },
+      "Những trò lố hay là Va-ren và Phan Bội Châu": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 21,
+        "to": 26
+      },
+      "Vọng nguyệt (Ngắm trăng) & Cảnh khuya": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 37,
+        "to": 37
+      },
+      "Nghệ thuật băm thịt gà (Trích Việc làng)": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 40,
+        "to": 44
+      },
+      "Bước vào đời (Trích Nhớ nghĩ chiều hôm – Đào Duy Anh)": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 45,
+        "to": 49
+      },
+      "Vĩ tuyến 17 (Xuân Phượng)": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 59,
+        "to": 62
+      },
+      "Giáo dục khai phóng nhìn từ Đông Kinh Nghĩa Thục (Nguyễn Nam) & Sách thay đổi lịch sử (Vũ Đức Liêm)": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 69,
+        "to": 74,
+        "extraPages": [
+          88,
+          89,
+          90
+        ]
+      },
+      "Vội vàng": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 93,
+        "to": 95
+      },
+      "Hồn Trương Ba, da hàng thịt": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 102,
+        "to": 113
+      },
+      "Khúc đồng quê (Đặng Thị Hạnh)": {
+        "file": "VAN12-T2.pdf",
+        "label": "SGK Ngữ văn 12 – Tập 2 (KNTT)",
+        "from": 124,
+        "to": 126
+      }
+    };
+
+    const WORK_VERBATIM_TEXT = {
+      "Bảo kính cảnh giới (Bài 43 – Cảnh ngày hè)": {
+        "source": "Nguyễn Trãi – SGK Ngữ văn 10, Tập 2 (KNTT), tr. 22",
+        "isVerse": true,
+        "text": "Rồi hóng mát thuở ngày trường.\nHoè lục đùn đùn tán rợp trương.\nThạch lựu hiên còn phun thức đỏ.\nHồng liên trì đã tịn mùi hương.\nLao xao chợ cá làng ngư phủ;\nDắng dỏi cầm ve lầu tịch dương.\nLẽ có Ngu cầm đàn một tiếng,\nDân giàu đủ khắp đòi phương."
+      },
+      "Dục Thuý sơn (Núi Dục Thuý)": {
+        "source": "Nguyễn Trãi – SGK Ngữ văn 10, Tập 2 (KNTT), tr. 24",
+        "isVerse": true,
+        "text": "PHIÊN ÂM\nHải khẩu hữu tiên san;\nTiền niên lũ vãng hoàn.\nLiên hoa phù thuỷ thượng;\nTiên cảnh truỵ trần gian.\nTháp ảnh trâm thanh ngọc;\nBa quang kính thuý hoàn.\nHữu hoài Trương Thiếu bảo;\nBi khắc tiển hoa ban.\n\nDỊCH NGHĨA\nCửa biển có ngọn núi tiên;\nNăm xưa ta đã nhiều lần qua lại nơi này.\nDáng núi như đoá hoa sen nổi trên mặt nước;\nTưởng như là cõi tiên rơi xuống trần gian.\nBóng tháp trên núi soi xuống mặt nước giống như cái trâm ngọc xanh;\nÁnh sáng của sóng nước phản chiếu ngọn núi như đang soi mái tóc biếc.\nChạnh nhớ Trương Thiếu bảo;\nBia đá khắc thơ văn của ông nay đã lốm đốm rêu."
+      },
+      "Ngôn chí (Bài 3)": {
+        "source": "Nguyễn Trãi – SGK Ngữ văn 10, Tập 2 (KNTT), tr. 34",
+        "isVerse": true,
+        "text": "Am trúc hiên mai ngày tháng qua.\nThị phi nào đến cõi yên hà.\nCơm ăn dầu có dưa muối;\nÁo mặc nài chi gấm là.\nNước dưỡng cho thanh, trì thưởng nguyệt;\nĐất cày ngõ ải, lảnh ương hoa.\nTrong khi hứng động vừa đêm tuyết,\nNgâm được câu thần dặng dặng ca."
+      },
+      "Bạch Đằng hải khẩu (Cửa biển Bạch Đằng)": {
+        "source": "Nguyễn Trãi – SGK Ngữ văn 10, Tập 2 (KNTT), tr. 35",
+        "isVerse": true,
+        "text": "PHIÊN ÂM\nSóc phong xuy hải khí lăng lăng,\nKhinh khởi ngâm phàm quá Bạch Đằng.\nNgạc đoạn kình khoa sơn khúc khúc,\nQua trầm kích chiết ngạn tầng tầng.\nQuan hà bách nhị do thiên thiết,\nHào kiệt công danh thử địa tằng.\nVãng sự hồi đầu ta dĩ hĩ,\nLâm lưu phủ cảnh ý nan thăng.\n\nDỊCH NGHĨA\nGió bắc thổi trên biển, khí nổi cuồn cuộn,\nNhẹ giương cánh buồm thơ lướt qua cửa biển Bạch Đằng.\nNhư cá sấu bị chặt, cá kình bị mổ, núi uốn lượn quanh co,\nNhư cây giáo bị chìm, như chiếc kích bị gãy, bờ xếp chồng lởm chởm.\nHình thế núi sông hiểm yếu do trời bày đặt,\nĐây từng là nơi các bậc anh hùng hào kiệt lập công danh.\nViệc cũ ngoái đầu nhìn lại, ôi đã qua rồi,\nTới bên dòng ngắm cảnh, ý khôn nói xiết."
+      },
+      "Cảm hoài (Nỗi lòng)": {
+        "source": "Đặng Dung – SGK Ngữ văn 12, Tập 1 (KNTT), tr. 42",
+        "isVerse": true,
+        "text": "PHIÊN ÂM\nThế sự du du nại lão hà,\nVô cùng thiên địa nhập hàm ca.\nThời lai đồ điếu thành công dị,\nVận khứ anh hùng ẩm hận đa.\nTrí chủ hữu hoài phù địa trục,\nTẩy binh vô lộ vãn thiên hà.\nQuốc thù vị báo đầu tiên bạch,\nKỉ độ Long Tuyền đới nguyệt ma.\n\nDỊCH THƠ (Phan Kế Bính)\nViệc đời bối rối tuổi già vay,\nTrời đất vô cùng một cuộc say.\nBần tiện gặp thời lên cũng dễ,\nAnh hùng lỡ bước ngẫm càng cay.\nVai khiêng trái đất mong phò chúa,\nGiáp gột sông trời khó vạch mây.\nThù nước chưa xong đầu đã bạc,\nGươm mài bóng nguyệt biết bao rày."
+      },
+      "Độc Tiểu Thanh kí": {
+        "source": "Nguyễn Du – SGK Ngữ văn 11, Tập 2 (KNTT), tr. 17",
+        "isVerse": true,
+        "text": "PHIÊN ÂM\nTây Hồ hoa uyển tẫn thành khư,\nĐộc điếu song tiền nhất chỉ thư.\nChi phấn hữu thần liên tử hậu,\nVăn chương vô mệnh luỵ phần dư.\nCổ kim hận sự thiên nan vấn,\nPhong vận kì oan ngã tự cư.\nBất tri tam bách dư niên hậu,\nThiên hạ hà nhân khấp Tố Như?\n\nDỊCH THƠ (Vũ Tam Tập)\nTây Hồ cảnh đẹp hoá gò hoang,\nThổn thức bên song mảnh giấy tàn.\nSon phấn có thần chôn vẫn hận,\nVăn chương không mệnh đốt còn vương.\nNỗi hờn kim cổ trời khôn hỏi,\nCái án phong lưu khách tự mang.\nChẳng biết ba trăm năm lẻ nữa,\nNgười đời ai khóc Tố Như chăng?"
+      },
+      "Mùa xuân chín": {
+        "source": "Hàn Mặc Tử – SGK Ngữ văn 10, Tập 1 (KNTT), tr. 50",
+        "isVerse": true,
+        "text": "Trong làn nắng ửng khói mơ tan\nĐôi mái nhà tranh lấm tấm vàng\nSột soạt gió trêu tà áo biếc\nTrên giàn thiên lí. Bóng xuân sang.\n\nSóng cỏ xanh tươi gợn tới trời.\nBao cô thôn nữ hát trên đồi\n– Ngày mai trong đám xuân xanh ấy,\nCó kẻ theo chồng, bỏ cuộc chơi.\n\nTiếng ca vắt vẻo lưng chừng núi\nHổn hển như lời của nước mây\nThầm thĩ với ai ngồi dưới trúc,\nNghe ra ý vị và thơ ngây.\n\nKhách xa, gặp lúc mùa xuân chín\nLòng trí bâng khuâng sực nhớ làng\n– Chị ấy, năm nay còn gánh thóc\nDọc bờ sông trắng nắng chang chang?"
+      },
+      "Tràng giang": {
+        "source": "Huy Cận – SGK Ngữ văn 11, Tập 1 (KNTT), tr. 59",
+        "isVerse": true,
+        "text": "Bâng khuâng trời rộng nhớ sông dài\n\nSóng gợn tràng giang buồn điệp điệp,\nCon thuyền xuôi mái nước song song.\nThuyền về nước lại, sầu trăm ngả;\nCủi một cành khô lạc mấy dòng.\n\nLơ thơ cồn nhỏ gió đìu hiu,\nĐâu tiếng làng xa vãn chợ chiều.\nNắng xuống, trời lên sâu chót vót;\nSông dài, trời rộng, bến cô liêu.\n\nBèo dạt về đâu, hàng nối hàng;\nMênh mông không một chuyến đò ngang.\nKhông cầu gợi chút niềm thân mật,\nLặng lẽ bờ xanh tiếp bãi vàng.\n\nLớp lớp mây cao đùn núi bạc,\nChim nghiêng cánh nhỏ: bóng chiều sa.\nLòng quê dợn dợn vời con nước,\nKhông khói hoàng hôn cũng nhớ nhà."
+      },
+      "Vội vàng": {
+        "source": "Xuân Diệu – SGK Ngữ văn 12, Tập 2 (KNTT), tr. 93–94",
+        "isVerse": true,
+        "text": "Tặng Vũ Đình Liên\n\nTôi muốn tắt nắng đi\nCho màu đừng nhạt mất;\nTôi muốn buộc gió lại\nCho hương đừng bay đi.\n\nCủa ong bướm này đây tuần tháng mật;\nNày đây hoa của đồng nội xanh rì;\nNày đây lá của cành tơ phơ phất;\nCủa yến anh này đây khúc tình si;\nVà này đây ánh sáng chớp hàng mi,\nMỗi buổi sớm, thần Vui hằng gõ cửa;\nTháng Giêng ngon như một cặp môi gần;\nTôi sung sướng. Nhưng vội vàng một nửa:\nTôi không chờ nắng hạ mới hoài xuân.\n\nXuân đương tới, nghĩa là xuân đương qua,\nXuân còn non, nghĩa là xuân sẽ già,\nMà xuân hết, nghĩa là tôi cũng mất.\nLòng tôi rộng, nhưng lượng trời cứ chật,\nKhông cho dài thời trẻ của nhân gian,\nNói làm chi rằng xuân vẫn tuần hoàn,\nNếu đến nữa không phải rằng gặp lại!\nCòn trời đất, nhưng chẳng còn tôi mãi,\nNên bâng khuâng tôi tiếc cả đất trời;\nMùi tháng, năm đều rớm vị chia phôi,\nKhắp sông, núi vẫn than thầm tiễn biệt...\nCon gió xinh thì thào trong lá biếc,\nPhải chăng hờn vì nỗi phải bay đi?\nChim rộn ràng bỗng đứt tiếng reo thi,\nPhải chăng sợ độ phai tàn sắp sửa?\n\nChẳng bao giờ, ôi! Chẳng bao giờ nữa...\n\nMau đi thôi! Mùa chưa ngả chiều hôm,\nTa muốn ôm\nCả sự sống mới bắt đầu mơn mởn;\nTa muốn riết mây đưa và gió lượn,\nTa muốn say cánh bướm với tình yêu,\nTa muốn thâu trong một cái hôn nhiều\nVà non nước, và cây, và cỏ rạng,\nCho chếnh choáng mùi thơm, cho đã đầy ánh sáng,\nCho no nê thanh sắc của thời tươi;\n– Hỡi xuân hồng, ta muốn cắn vào ngươi!"
+      },
+      "Mộ (Chiều tối) & Nguyên tiêu (Rằm tháng Giêng)": {
+        "source": "Hồ Chí Minh – SGK Ngữ văn 12, Tập 2 (KNTT), tr. 18–19",
+        "isVerse": true,
+        "text": "1. MỘ (Chiều tối)\nPhiên âm:\nQuyện điểu quy lâm tầm túc thụ,\nCô vân mạn mạn độ thiên không;\nSơn thôn thiếu nữ ma bao túc,\nBao túc ma hoàn, lô dĩ hồng.\n\nDịch thơ (Nam Trân):\nChim mỏi về rừng tìm chốn ngủ,\nChòm mây trôi nhẹ giữa tầng không;\nCô em xóm núi xay ngô tối,\nXay hết, lò than đã rực hồng.\n\n2. NGUYÊN TIÊU (Rằm tháng Giêng)\nPhiên âm:\nKim dạ nguyên tiêu nguyệt chính viên,\nXuân giang, xuân thuỷ tiếp xuân thiên;\nYên ba thâm xứ đàm quân sự,\nDạ bán quy lai nguyệt mãn thuyền.\n\nDịch thơ (Xuân Thuỷ):\nRằm xuân lồng lộng trăng soi,\nSông xuân nước lẫn màu trời thêm xuân.\nGiữa dòng bàn bạc việc quân,\nKhuya về bát ngát trăng ngân đầy thuyền."
+      },
+      "Vọng nguyệt (Ngắm trăng) & Cảnh khuya": {
+        "source": "Hồ Chí Minh – SGK Ngữ văn 12, Tập 2 (KNTT), tr. 37",
+        "isVerse": true,
+        "text": "1. VỌNG NGUYỆT (Ngắm trăng)\nPhiên âm:\nNgục trung vô tửu diệc vô hoa,\nĐối thử lương tiêu nại nhược hà?\nNhân hướng song tiền khán minh nguyệt,\nNguyệt tòng song khích khán thi gia.\n\nDịch thơ (Nam Trân):\nTrong tù không rượu cũng không hoa,\nCảnh đẹp đêm nay, khó hững hờ;\nNgười ngắm trăng soi ngoài cửa sổ,\nTrăng nhòm khe cửa ngắm nhà thơ.\n\n2. CẢNH KHUYA (1947)\nTiếng suối trong như tiếng hát xa,\nTrăng lồng cổ thụ bóng lồng hoa.\nCảnh khuya như vẽ người chưa ngủ,\nChưa ngủ vì lo nỗi nước nhà."
+      },
+      "Tây Tiến": {
+        "source": "Quang Dũng – SGK Ngữ văn 12, Tập 1 (KNTT), tr. 44–46",
+        "isVerse": true,
+        "text": "Sông Mã xa rồi Tây Tiến ơi!\nNhớ về rừng núi nhớ chơi vơi\nSài Khao sương lấp đoàn quân mỏi\nMường Lát hoa về trong đêm hơi\nDốc lên khúc khuỷu dốc thăm thẳm\nHeo hút cồn mây súng ngửi trời\nNgàn thước lên cao, ngàn thước xuống\nNhà ai Pha Luông mưa xa khơi\nAnh bạn dãi dầu không bước nữa\nGục lên súng mũ bỏ quên đời!\nChiều chiều oai linh thác gầm thét\nĐêm đêm Mường Hịch cọp trêu người\nNhớ ôi Tây Tiến cơm lên khói\nMai Châu mùa em thơm nếp xôi\n\nDoanh trại bừng lên hội đuốc hoa\nKìa em xiêm áo tự bao giờ\nKhèn lên man điệu nàng e ấp\nNhạc về Viên Chăn xây hồn thơ\nNgười đi Châu Mộc chiều sương ấy\nCó thấy hồn lau nẻo bến bờ\nCó nhớ dáng người trên độc mộc\nTrôi dòng nước lũ hoa đong đưa\n\nTây Tiến đoàn binh không mọc tóc\nQuân xanh màu lá dữ oai hùm\nMắt trừng gửi mộng qua biên giới\nĐêm mơ Hà Nội dáng kiều thơm\nRải rác biên cương mồ viễn xứ\nChiến trường đi chẳng tiếc đời xanh\nÁo bào thay chiếu, anh về đất\nSông Mã gầm lên khúc độc hành\n\nTây Tiến người đi không hẹn ước\nĐường lên thăm thẳm một chia phôi\nAi lên Tây Tiến mùa xuân ấy\nHồn về Sầm Nứa chẳng về xuôi."
+      },
+      "Thuyền và biển": {
+        "source": "Xuân Quỳnh – SGK Ngữ văn 11, Tập 1 (KNTT), tr. 110–111",
+        "isVerse": true,
+        "text": "Em sẽ kể anh nghe\nChuyện con thuyền và biển:\n\n“Từ ngày nào chẳng biết\nThuyền nghe lời biển khơi\nCánh hải âu, sóng biếc\nĐưa thuyền đi muôn nơi\n\nLòng thuyền nhiều khát vọng\nVà tình biển bao la\nThuyền đi hoài không mỏi\nBiển vẫn xa... còn xa\n\nNhững đêm trăng hiền từ\nBiển như cô gái nhỏ\nThầm thì gửi tâm tư\nQuanh mạn thuyền sóng vỗ\n\nCũng có khi vô cớ\nBiển ào ạt xô thuyền\n(Vì tình yêu muôn thuở\nCó bao giờ đứng yên?)\n\nChỉ có thuyền mới hiểu\nBiển mênh mông nhường nào\nChỉ có biển mới biết\nThuyền đi đâu, về đâu\n\nNhững ngày không gặp nhau\nBiển bạc đầu thương nhớ\nNhững ngày không gặp nhau\nLòng thuyền đau – rạn vỡ\n\nNếu từ giã thuyền rồi\nBiển chỉ còn sóng gió”\n\nNếu phải cách xa anh\nEm chỉ còn bão tố."
+      },
+      "Sóng": {
+        "source": "Xuân Quỳnh (1967 – Tập Hoa dọc chiến hào)",
+        "isVerse": true,
+        "text": "Dữ dội và dịu êm\nỒn ào và lặng lẽ\nSông không hiểu nổi mình\nSóng tìm ra tận bể\n\nÔi con sóng ngày xưa\nVà ngày sau vẫn thế\nNỗi khát vọng tình yêu\nBồi hồi trong ngực trẻ\n\nTrước muôn trùng sóng bể\nEm nghĩ về anh, em\nEm nghĩ về biển lớn\nTừ nơi nào sóng lên?\n\nSóng bắt đầu từ gió\nGió bắt đầu từ đâu?\nEm cũng không biết nữa\nKhi nào ta yêu nhau\n\nCon sóng dưới lòng sâu\nCon sóng trên mặt nước\nÔi con sóng nhớ bờ\nNgày đêm không ngủ được\nLòng em nhớ đến anh\nCả trong mơ còn thức\n\nDẫu xuôi về phương bắc\nDẫu ngược về phương nam\nNơi nào em cũng nghĩ\nHướng về anh – một phương\n\nỞ ngoài kia đại dương\nTrăm nghìn con sóng đó\nCon nào chẳng tới bờ\nDù muôn vời cách trở\n\nCuộc đời tuy dài thế\nNăm tháng vẫn đi qua\nNhư biển kia dẫu rộng\nMây vẫn bay về xa\n\nLàm sao được tan ra\nThành trăm con sóng nhỏ\nGiữa biển lớn tình yêu\nĐể ngàn năm còn vỗ."
+      },
+      "Đàn ghi ta của Lor-ca": {
+        "source": "Thanh Thảo – SGK Ngữ văn 12, Tập 1 (KNTT), tr. 48–49",
+        "isVerse": true,
+        "text": "“Khi tôi chết hãy chôn tôi với cây đàn” – Ph. G. Lor-ca\n\nnhững tiếng đàn bọt nước\nTây Ban Nha áo choàng đỏ gắt\nli-la li-la li-la\nđi lang thang về miền đơn độc\nvới vầng trăng chuếnh choáng\ntrên yên ngựa mỏi mòn\n\nTây Ban Nha\nhát nghêu ngao\nbỗng kinh hoàng\náo choàng bê bết đỏ\nLor-ca bị điệu về bãi bắn\nchàng đi như người mộng du\n\ntiếng ghi ta nâu\nbầu trời cô gái ấy\ntiếng ghi ta lá xanh biết mấy\ntiếng ghi ta tròn bọt nước vỡ tan\ntiếng ghi ta ròng ròng\nmáu chảy\n\nkhông ai chôn cất tiếng đàn\ntiếng đàn như cỏ mọc hoang\ngiọt nước mắt vầng trăng\nlong lanh trong đáy giếng\n\nđường chỉ tay đã đứt\ndòng sông rộng vô cùng\nLor-ca bơi sang ngang\ntrên chiếc ghi ta màu bạc\n\nchàng ném lá bùa cô gái Di-gan\nvào xoáy nước\nchàng ném trái tim mình\nvào lặng yên bất chợt\n\nli-la li-la li-la..."
+      },
+      "Thời gian": {
+        "source": "Văn Cao – SGK Ngữ văn 11, Tập 1 (KNTT), tr. 74",
+        "isVerse": true,
+        "text": "Thời gian qua kẽ tay\nLàm khô những chiếc lá\nKỉ niệm trong tôi\nRơi\nnhư tiếng sỏi\ntrong lòng giếng cạn\nRiêng những câu thơ\ncòn xanh\nRiêng những bài hát\ncòn xanh\nVà đôi mắt em\nnhư hai giếng nước."
+      },
+      "Kho tàng Ca dao – Tục ngữ": {
+        "source": "Ca dao – Tục ngữ Việt Nam tiêu biểu ôn thi THPT",
+        "isVerse": true,
+        "text": "1. CA DAO VỀ QUÊ HƯƠNG – ĐẤT NƯỚC\nGió đưa cành trúc la đà,\nTiếng chuông Trấn Vũ, canh gà Thọ Xương.\nMịt mù khói toả ngàn sương,\nNhịp chày Yên Thái, mặt gương Tây Hồ.\n\n2. CA DAO THAN THÂN\nThân em như tấm lụa đào,\nPhất phơ giữa chợ biết vào tay ai.\n\nThân em như hạt mưa sa,\nHạt vào đài các, hạt ra ruộng cày.\n\n3. CA DAO YÊU THƯƠNG TÌNH NGHĨA\nCông cha như núi Thái Sơn,\nNghĩa mẹ như nước trong nguồn chảy ra.\nMột lòng thờ mẹ kính cha,\nCho tròn chữ hiếu mới là đạo con.\n\nKhăn thương nhớ ai,\nKhăn rơi xuống đất.\nKhăn thương nhớ ai,\nKhăn vắt lên vai..."
+      }
+    };
+
     // =========================================================================
     // 4. NGÂN HÀNG CÂU HỎI MẶC ĐỊNH (28 CÂU = 7 GIAI ĐOẠN × 4 CÂU)
     // =========================================================================
@@ -4189,6 +4992,10 @@
       currentStageId = id;
       selectedAuthorIdx = 0;
       selectedWorkIdx = 0;
+      fullWorkOpen = false;
+      fullWorkMode = "auto";
+      sgkPageIdx = 0;
+      sgkShowAllPages = false;
       history.replaceState(null, "", "#" + id);
       if (id === "game" && !currentGameQ) currentGameQ = pickRandomQuiz(null);
       render();
@@ -4242,11 +5049,19 @@
     function selectAuthor(idx) {
       selectedAuthorIdx = idx;
       selectedWorkIdx = 0;
+      fullWorkOpen = false;
+      fullWorkMode = "auto";
+      sgkPageIdx = 0;
+      sgkShowAllPages = false;
       renderStageContent();
     }
 
     function selectWork(idx) {
       selectedWorkIdx = idx;
+      fullWorkOpen = false;
+      fullWorkMode = "auto";
+      sgkPageIdx = 0;
+      sgkShowAllPages = false;
       renderStageContent();
     }
 
@@ -4254,6 +5069,218 @@
       const el = document.getElementById(id);
       const shown = el.classList.toggle("show");
       btn.textContent = shown ? "Ẩn gợi ý trả lời" : "Xem gợi ý trả lời";
+    }
+
+
+    // Trình xem nội dung đầy đủ tác phẩm (Xem / Ẩn + Bản chữ nguyên văn + Trang gốc SGK PDF.js)
+    let fullWorkOpen = false;
+    let fullWorkMode = "auto"; // "text" | "pdf"
+    let sgkPageIdx = 0;
+    let sgkZoom = 1.35;
+    let sgkShowAllPages = false;
+    let pdfJsPromise = null;
+    const pdfDocCache = {};
+
+    function getSgkPagesForWork(title) {
+      const info = WORK_SGK_PDF[title];
+      if (!info) return [];
+      const pages = [];
+      for (let p = info.from; p <= info.to; p++) pages.push(p);
+      if (Array.isArray(info.extraPages)) {
+        for (const ep of info.extraPages) {
+          if (!pages.includes(ep)) pages.push(ep);
+        }
+      }
+      return pages;
+    }
+
+    function ensurePdfJs() {
+      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      if (pdfJsPromise) return pdfJsPromise;
+      pdfJsPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+        s.onload = () => {
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            resolve(window.pdfjsLib);
+          } else {
+            reject(new Error("pdfjsLib unavailable"));
+          }
+        };
+        s.onerror = () => reject(new Error("Không tải được thư viện đọc PDF.js"));
+        document.head.appendChild(s);
+      });
+      return pdfJsPromise;
+    }
+
+    async function getPdfDocument(file) {
+      if (pdfDocCache[file]) return pdfDocCache[file];
+      const pdfjsLib = await ensurePdfJs();
+      const task = pdfjsLib.getDocument({
+        url: file,
+        disableAutoFetch: true,
+        disableStream: false,
+        rangeChunkSize: 65536
+      });
+      const doc = await task.promise;
+      pdfDocCache[file] = doc;
+      return doc;
+    }
+
+    function getCurrentWorkObj() {
+      const authors = MINDMAP[currentStageId] || [];
+      const curAuthor = authors[selectedAuthorIdx] || authors[0];
+      return (curAuthor && curAuthor.works[selectedWorkIdx]) || (curAuthor && curAuthor.works[0]) || null;
+    }
+
+    function showFullWork() {
+      const curWork = getCurrentWorkObj();
+      if (!curWork) return;
+      fullWorkOpen = true;
+      const hasVerbatim = Boolean(WORK_VERBATIM_TEXT[curWork.title]);
+      const hasPdf = Boolean(WORK_SGK_PDF[curWork.title]);
+      if (fullWorkMode === "auto") {
+        fullWorkMode = hasVerbatim ? "text" : (hasPdf ? "pdf" : "text");
+      } else if (fullWorkMode === "pdf" && !hasPdf) {
+        fullWorkMode = "text";
+      } else if (fullWorkMode === "text" && !hasVerbatim && hasPdf) {
+        fullWorkMode = "pdf";
+      }
+      updateFullWorkUI();
+      const panel = document.getElementById("fullWorkPanel");
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hideFullWork() {
+      fullWorkOpen = false;
+      updateFullWorkUI();
+    }
+
+    function switchFullWorkMode(mode) {
+      fullWorkMode = mode;
+      updateFullWorkUI();
+    }
+
+    function changeSgkPage(delta) {
+      const curWork = getCurrentWorkObj();
+      if (!curWork) return;
+      const pages = getSgkPagesForWork(curWork.title);
+      sgkShowAllPages = false;
+      sgkPageIdx = Math.max(0, Math.min(pages.length - 1, sgkPageIdx + delta));
+      renderSgkPdfView();
+    }
+
+    function jumpSgkPage(idx) {
+      sgkShowAllPages = false;
+      sgkPageIdx = Number(idx) || 0;
+      renderSgkPdfView();
+    }
+
+    function changeSgkZoom(delta) {
+      sgkZoom = Math.min(2.2, Math.max(0.85, Math.round((sgkZoom + delta) * 100) / 100));
+      renderSgkPdfView();
+    }
+
+    function toggleSgkAllPages() {
+      sgkShowAllPages = !sgkShowAllPages;
+      renderSgkPdfView();
+    }
+
+    function updateFullWorkUI() {
+      const panel = document.getElementById("fullWorkPanel");
+      const btnShow = document.getElementById("btnShowFullWork");
+      const btnHideTop = document.getElementById("btnHideFullWorkTop");
+      if (!panel) return;
+      panel.classList.toggle("open", fullWorkOpen);
+      if (btnShow) btnShow.style.display = fullWorkOpen ? "none" : "inline-flex";
+      if (btnHideTop) btnHideTop.style.display = fullWorkOpen ? "inline-flex" : "none";
+      if (!fullWorkOpen) return;
+
+      const tabText = document.getElementById("fwTabText");
+      const tabPdf = document.getElementById("fwTabPdf");
+      const paneText = document.getElementById("fwPaneText");
+      const panePdf = document.getElementById("fwPanePdf");
+      if (tabText) tabText.classList.toggle("active", fullWorkMode === "text");
+      if (tabPdf) tabPdf.classList.toggle("active", fullWorkMode === "pdf");
+      if (paneText) paneText.style.display = fullWorkMode === "text" ? "block" : "none";
+      if (panePdf) panePdf.style.display = fullWorkMode === "pdf" ? "block" : "none";
+
+      if (fullWorkMode === "pdf") {
+        renderSgkPdfView();
+      }
+    }
+
+    async function renderSgkPdfView() {
+      const curWork = getCurrentWorkObj();
+      if (!curWork) return;
+      const info = WORK_SGK_PDF[curWork.title];
+      const stage = document.getElementById("sgkPdfStage");
+      if (!info || !stage) return;
+
+      const pages = getSgkPagesForWork(curWork.title);
+      if (sgkPageIdx >= pages.length) sgkPageIdx = 0;
+
+      // Update toolbar buttons & page dropdown
+      const btnPrev = document.getElementById("sgkBtnPrev");
+      const btnNext = document.getElementById("sgkBtnNext");
+      const btnAll = document.getElementById("sgkBtnAll");
+      const sel = document.getElementById("sgkPageSelect");
+      const zoomLbl = document.getElementById("sgkZoomLabel");
+      if (btnPrev) btnPrev.disabled = sgkShowAllPages || sgkPageIdx <= 0;
+      if (btnNext) btnNext.disabled = sgkShowAllPages || sgkPageIdx >= pages.length - 1;
+      if (btnAll) {
+        btnAll.classList.toggle("active", sgkShowAllPages);
+        btnAll.textContent = sgkShowAllPages ? "📄 Xem từng trang" : `📚 Xem cả ${pages.length} trang`;
+      }
+      if (sel) sel.value = String(sgkPageIdx);
+      if (zoomLbl) zoomLbl.textContent = Math.round((sgkZoom / 1.35) * 100) + "%";
+
+      const reqTitle = curWork.title;
+      stage.innerHTML = `<div class="sgk-pdf-status">⏳ Đang tải trang gốc từ ${escapeHtml(info.label)} (tr. ${pages[sgkPageIdx]})...</div>`;
+
+      try {
+        const doc = await getPdfDocument(info.file);
+        if (getCurrentWorkObj()?.title !== reqTitle || !fullWorkOpen || fullWorkMode !== "pdf") return;
+
+        stage.innerHTML = "";
+        const targetPages = sgkShowAllPages ? pages : [pages[sgkPageIdx]];
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        for (const sgkP of targetPages) {
+          if (getCurrentWorkObj()?.title !== reqTitle || !fullWorkOpen || fullWorkMode !== "pdf") return;
+          const pdfP = Math.min(doc.numPages, Math.max(1, sgkP + 1));
+          const page = await doc.getPage(pdfP);
+          const vp = page.getViewport({ scale: sgkZoom });
+
+          const wrap = document.createElement("div");
+          wrap.className = "sgk-page-wrap";
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.floor(vp.width * dpr);
+          canvas.height = Math.floor(vp.height * dpr);
+          canvas.style.width = Math.floor(vp.width) + "px";
+          canvas.style.height = Math.floor(vp.height) + "px";
+
+          const ctx = canvas.getContext("2d");
+          ctx.scale(dpr, dpr);
+          wrap.appendChild(canvas);
+
+          const lbl = document.createElement("div");
+          lbl.className = "sgk-page-label";
+          lbl.textContent = `${info.label} • Trang ${sgkP}`;
+          wrap.appendChild(lbl);
+          stage.appendChild(wrap);
+
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        }
+      } catch (err) {
+        const fallbackUrl = `${info.file}#page=${pages[sgkPageIdx] + 1}`;
+        stage.innerHTML = `
+          <div class="sgk-pdf-status">
+            ⚠️ Không thể dựng trực tiếp trang PDF trong trình duyệt này (${escapeHtml(err.message || "lỗi kết nối")}).<br/><br/>
+            <a class="wd-link" href="${escapeHtml(fallbackUrl)}" target="_blank" rel="noopener">📄 Mở trực tiếp trang ${pages[sgkPageIdx]} của ${escapeHtml(info.label)} ↗</a>
+          </div>`;
+      }
     }
 
     function toggleWorkReader(btn) {
@@ -4374,13 +5401,83 @@
           <div class="wd-exam">
             <strong>🎯 Gợi ý vận dụng ôn thi THPT 2027:</strong> ${escapeHtml(curWork.examTip)}
           </div>` : ""}
-          <div class="wd-actions-row">
-            <button class="btn-read-work" onclick="toggleWorkReader(this)">📕 Thu gọn nội dung tác phẩm</button>
-            <a class="wd-link" href="${escapeHtml(curWork.link)}" target="_blank" rel="noopener">Đọc văn bản gốc / Tra cứu ↗</a>
+          ${(() => {
+            const pdfInfo = WORK_SGK_PDF[curWork.title] || null;
+            const sgkPages = getSgkPagesForWork(curWork.title);
+            const verbatim = WORK_VERBATIM_TEXT[curWork.title] || null;
+            const badgeText = pdfInfo
+              ? `${pdfInfo.label} • Tr. ${pdfInfo.from}${pdfInfo.to > pdfInfo.from ? "–" + pdfInfo.to : ""}${pdfInfo.extraPages ? " & tr. " + pdfInfo.extraPages.join(", ") : ""}`
+              : (verbatim ? "Nguyên văn tác phẩm đầy đủ" : "Nội dung tổng hợp chi tiết");
+            const pageOptions = sgkPages.map((p, idx) =>
+              `<option value="${idx}">Trang ${p} (${idx + 1}/${sgkPages.length})</option>`
+            ).join("");
+            const fallbackSummaryText = (WORK_FULL_CONTENT[curWork.title] || [])
+              .map(sec => sec.heading + "\n" + sec.body).join("\n\n");
+            const textSource = verbatim ? verbatim.source : (pdfInfo ? `${pdfInfo.label} • Bố cục & trích đoạn chính` : "Tóm tắt chi tiết tác phẩm");
+            const textContent = verbatim ? verbatim.text : fallbackSummaryText;
+            const textClass = (verbatim && verbatim.isVerse) ? "fw-verbatim-text" : "fw-verbatim-text prose-mode";
+            const directPdfHref = pdfInfo ? `${pdfInfo.file}#page=${pdfInfo.from + 1}` : "";
+
+            return `
+          <!-- MỤC XEM / ẨN NỘI DUNG ĐẦY ĐỦ TÁC PHẨM TRONG SGK -->
+          <div class="fullwork-bar">
+            <button class="btn-view-fullwork" id="btnShowFullWork" onclick="showFullWork()">👁️ Xem nội dung đầy đủ tác phẩm</button>
+            <button class="btn-hide-fullwork" id="btnHideFullWorkTop" style="display:none;" onclick="hideFullWork()">🙈 Ẩn nội dung tác phẩm</button>
+            <span class="fullwork-badge">📚 ${escapeHtml(badgeText)}</span>
+            <button class="btn-read-work" onclick="toggleWorkReader(this)">📕 Thu gọn bố cục từng phần</button>
+            <a class="wd-link" href="${escapeHtml(curWork.link)}" target="_blank" rel="noopener">Tra cứu thêm ↗</a>
           </div>
+
+          <div class="fullwork-panel" id="fullWorkPanel">
+            <div class="fullwork-head">
+              <div>
+                <span class="fullwork-head-title">📖 Nội dung đầy đủ tác phẩm: ${escapeHtml(curWork.title)}</span>
+                <span class="fullwork-head-sub">${escapeHtml(badgeText)}</span>
+              </div>
+              <button class="btn-hide-fullwork" onclick="hideFullWork()">🙈 Ẩn nội dung</button>
+            </div>
+            ${(verbatim && pdfInfo) || pdfInfo ? `
+            <div class="fullwork-tabs">
+              ${verbatim ? `<button class="fw-tab" id="fwTabText" onclick="switchFullWorkMode('text')">📜 Bản chữ nguyên văn</button>` : `<button class="fw-tab" id="fwTabText" onclick="switchFullWorkMode('text')">📝 Tóm lược &amp; trích đoạn</button>`}
+              ${pdfInfo ? `<button class="fw-tab" id="fwTabPdf" onclick="switchFullWorkMode('pdf')">📚 Trang sách gốc SGK (${sgkPages.length} trang)</button>` : ""}
+            </div>` : ""}
+            <div class="fullwork-body">
+              <div id="fwPaneText">
+                <div class="fw-verbatim-box">
+                  <div class="fw-verbatim-source">📌 Nguồn: ${escapeHtml(textSource)}</div>
+                  <div class="${textClass}">${escapeHtml(textContent)}</div>
+                </div>
+              </div>
+              ${pdfInfo ? `
+              <div id="fwPanePdf" style="display:none;">
+                <div class="sgk-pdf-toolbar">
+                  <div class="sgk-pdf-group">
+                    <button class="sgk-btn" id="sgkBtnPrev" onclick="changeSgkPage(-1)">◀ Trang trước</button>
+                    <select class="sgk-page-select" id="sgkPageSelect" onchange="jumpSgkPage(this.value)">${pageOptions}</select>
+                    <button class="sgk-btn" id="sgkBtnNext" onclick="changeSgkPage(1)">Trang sau ▶</button>
+                  </div>
+                  <div class="sgk-pdf-group">
+                    <button class="sgk-btn" onclick="changeSgkZoom(-0.2)">🔍−</button>
+                    <span class="sgk-btn" id="sgkZoomLabel" style="cursor:default;">100%</span>
+                    <button class="sgk-btn" onclick="changeSgkZoom(0.2)">🔍+</button>
+                    <button class="sgk-btn" id="sgkBtnAll" onclick="toggleSgkAllPages()">📚 Xem cả ${sgkPages.length} trang</button>
+                    <a class="sgk-btn" href="${escapeHtml(directPdfHref)}" target="_blank" rel="noopener">↗ Mở PDF</a>
+                  </div>
+                </div>
+                <div class="sgk-pdf-stage" id="sgkPdfStage">
+                  <div class="sgk-pdf-status">Bấm để tải trang gốc SGK...</div>
+                </div>
+              </div>` : ""}
+            </div>
+            <div class="fullwork-foot">
+              <span style="font-size:0.78rem;color:var(--muted);">💡 Dùng nút <strong>A+ / A−</strong> trên thanh công cụ để phóng to cỡ chữ khi đọc.</span>
+              <button class="btn-hide-fullwork" onclick="hideFullWork()">▲ Ẩn nội dung tác phẩm</button>
+            </div>
+          </div>
+
           ${WORK_FULL_CONTENT[curWork.title] ? `
           <div class="wd-reader-panel show" id="workReaderPanel">
-            <div class="wd-reader-head">📖 Nội dung chi tiết từng phần: ${escapeHtml(curWork.title)}</div>
+            <div class="wd-reader-head">📋 Bố cục &amp; nội dung chi tiết từng phần: ${escapeHtml(curWork.title)}</div>
             <div class="wd-section-list">
               ${WORK_FULL_CONTENT[curWork.title].map(sec => `
                 <div class="wd-section-item">
@@ -4389,7 +5486,8 @@
                 </div>
               `).join("")}
             </div>
-          </div>` : ""}
+          </div>` : ""}`;
+          })()}
         </div>` : "";
 
       const quizzesHtml = stageQuizzes.map((qz, idx) => {
