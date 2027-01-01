@@ -1559,6 +1559,204 @@
       cursor: pointer;
       font-family: inherit;
     }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Banner ngữ cảnh Tác giả – Tác phẩm cho Mục 4 */
+    .quiz-work-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--accent-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--accent-text);
+    }
+    .quiz-work-banner strong { color: var(--ink); }
+    .quiz-work-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent-text);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Đấu trường 7 chặng Timeline – Thử thách 5 câu ngẫu nhiên/lượt */
+    .scoreboard.four-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 720px) {
+      .scoreboard.four-cols {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .game-timeline-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .game-timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .game-timeline-rule {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8C202C;
+      background: #FFF0F1;
+      border: 1px solid #F1B7BE;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .game-timeline-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+      gap: 8px;
+    }
+    .gt-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .gt-chip:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--chip-color, var(--accent));
+      background: #fff;
+    }
+    .gt-chip:disabled { opacity: 0.65; cursor: not-allowed; }
+    .gt-chip.active {
+      border-color: var(--chip-color, #B83240);
+      background: #fff;
+      box-shadow: 0 0 0 2px rgba(184, 50, 64, 0.16);
+    }
+    .gt-chip.passed {
+      border-color: #2B8242;
+      background: #EAF6EE;
+    }
+    .gt-chip-top {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--chip-color, var(--ink));
+    }
+    .gt-chip-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .round-progress-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 12px;
+      flex-wrap: wrap;
+    }
+    .rp-dot {
+      flex: 1;
+      min-width: 52px;
+      text-align: center;
+      padding: 5px 6px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .rp-dot.current {
+      border-color: #B83240;
+      background: #FFF0F1;
+      color: #8C202C;
+    }
+    .rp-dot.ok {
+      border-color: #2B8242;
+      background: #E5F5EA;
+      color: #164C24;
+    }
+    .rp-dot.fail {
+      border-color: #C73A3A;
+      background: #FDECEC;
+      color: #6E1A1A;
+    }
+    .round-source-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 9px;
+      margin: 0 0 8px 6px;
+    }
+    .round-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .round-summary-card {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+    }
+    .round-summary-card.passed {
+      background: #EAF6EE;
+      border-color: #2B8242;
+    }
+    .round-summary-card.failed {
+      background: #FFF6ED;
+      border-color: #C87D28;
+    }
+    .round-summary-score {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+    .round-empty-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
     .game-badge {
       display: inline-block;
       font-size: 12px;
@@ -1635,6 +1833,7 @@
     </div>
   </div>
 
+  <script src="assets/quizzes-data.js"></script>
   <script>
     // =========================================================================
     // 1. CẤU HÌNH NGUỒN DỮ LIỆU MỞ RỘNG (TÙY CHỌN)
@@ -4885,69 +5084,62 @@
     };
 
     // =========================================================================
-    // 4. NGÂN HÀNG CÂU HỎI MẶC ĐỊNH (28 CÂU = 7 GIAI ĐOẠN × 4 CÂU)
+    // 4. NGÂN HÀNG CÂU HỎI ĐẦY ĐỦ THEO TÁC GIẢ – TÁC PHẨM & 7 GIAI ĐOẠN (359 CÂU)
     // =========================================================================
-    const DEFAULT_QUIZZES = [
-      // GD1: Văn học Dân gian (4 câu)
-      { giai_doan: "gd1", loai: "quiz", tieu_de: "Đặc trưng cơ bản nhất của văn học dân gian là gì?", lua_chon_a: "Tính cá thể và sáng tạo bằng chữ Quốc ngữ", lua_chon_b: "Tính tập thể và phương thức truyền miệng", lua_chon_c: "Tính bác học và quy phạm chặt chẽ", lua_chon_d: "Khuynh hướng sử thi và điểm nhìn toàn tri", dap_an: "B", giai_thich_hoac_goi_y: "Văn học dân gian được sáng tác tập thể và lưu truyền bằng miệng qua môi trường diễn xướng cộng đồng." },
-      { giai_doan: "gd1", loai: "quiz", tieu_de: "Thể thơ nào được sử dụng phổ biến nhất trong ca dao Việt Nam?", lua_chon_a: "Song thất lục bát", lua_chon_b: "Lục bát", lua_chon_c: "Thất ngôn bát cú", lua_chon_d: "Thơ tự do", dap_an: "B", giai_thich_hoac_goi_y: "Thể thơ lục bát giàu nhạc tính, dễ thuộc dễ nhớ là thể thơ chủ đạo của ca dao." },
-      { giai_doan: "gd1", loai: "quiz", tieu_de: "Nhân vật anh hùng Đăm Săn thuộc bộ sử thi nổi tiếng của dân tộc nào?", lua_chon_a: "Dân tộc Mường", lua_chon_b: "Dân tộc Thái", lua_chon_c: "Dân tộc Ê-đê", lua_chon_d: "Dân tộc Tày", dap_an: "C", giai_thich_hoac_goi_y: "Sử thi Đăm Săn là kiệt tác sử thi anh hùng của đồng bào dân tộc Ê-đê ở Tây Nguyên." },
-      { giai_doan: "gd1", loai: "quiz", tieu_de: "Tác phẩm “Sự tích Hồ Gươm” thuộc thể loại văn học dân gian nào?", lua_chon_a: "Truyền thuyết", lua_chon_b: "Truyện cười", lua_chon_c: "Truyện ngụ ngôn", lua_chon_d: "Thần thoại", dap_an: "A", giai_thich_hoac_goi_y: "Sự tích Hồ Gươm là truyền thuyết lịch sử gắn với cuộc khởi nghĩa Lam Sơn và vua Lê Lợi." },
+    const WORK_QUIZZES = window.WORK_QUIZZES || {};
+    const STAGE_OVERVIEW_QUIZZES = window.STAGE_OVERVIEW_QUIZZES || [];
 
-      // GD2: Trung đại I (4 câu)
-      { giai_doan: "gd2", loai: "quiz", tieu_de: "Văn tự giữ vai trò chủ đạo trong giai đoạn thế kỉ X – XVII là:", lua_chon_a: "Chữ Quốc ngữ", lua_chon_b: "Chữ Pháp", lua_chon_c: "Chữ Hán", lua_chon_d: "Chữ Latinh", dap_an: "C", giai_thich_hoac_goi_y: "Trong giai đoạn đầu văn học trung đại, chữ Hán là văn tự chính thức của nhà nước và tầng lớp trí thức." },
-      { giai_doan: "gd2", loai: "quiz", tieu_de: "Tác phẩm nào được mệnh danh là “bản tuyên ngôn độc lập thứ hai” của dân tộc?", lua_chon_a: "Nam quốc sơn hà", lua_chon_b: "Bình Ngô đại cáo", lua_chon_c: "Hịch tướng sĩ", lua_chon_d: "Chuyện người con gái Nam Xương", dap_an: "B", giai_thich_hoac_goi_y: "Bình Ngô đại cáo của Nguyễn Trãi khẳng định nền độc lập, chủ quyền và truyền thống nhân nghĩa Đại Việt." },
-      { giai_doan: "gd2", loai: "quiz", tieu_de: "Theo Nguyễn Trãi trong “Bình Ngô đại cáo”, cốt lõi của tư tưởng nhân nghĩa là gì?", lua_chon_a: "Yên dân và trừ bạo", lua_chon_b: "Ở ẩn lánh đời", lua_chon_c: "Tu tâm dưỡng tính", lua_chon_d: "Mở rộng giao thương", dap_an: "A", giai_thich_hoac_goi_y: "“Việc nhân nghĩa cốt ở yên dân / Quân điếu phạt trước lo trừ bạo” – đặt nhân dân làm trung tâm." },
-      { giai_doan: "gd2", loai: "quiz", tieu_de: "Tác giả của tập “Truyền kì mạn lục” (trong đó có Chuyện người con gái Nam Xương) là ai?", lua_chon_a: "Nguyễn Trãi", lua_chon_b: "Nguyễn Bỉnh Khiêm", lua_chon_c: "Nguyễn Dữ", lua_chon_d: "Trương Hán Siêu", dap_an: "C", giai_thich_hoac_goi_y: "Nguyễn Dữ sống vào thế kỉ XVI, là tác giả của kiệt tác văn xuôi chữ Hán Truyền kì mạn lục." },
-
-      // GD3: Trung đại II (4 câu)
-      { giai_doan: "gd3", loai: "quiz", tieu_de: "Điểm mới nổi bật nhất của văn học trung đại giai đoạn XVIII – XIX là:", lua_chon_a: "Thơ tự do không vần", lua_chon_b: "Trào lưu nhân đạo sâu sắc và đỉnh cao chữ Nôm", lua_chon_c: "Phóng sự đô thị phản ánh báo chí", lua_chon_d: "Nghị luận phương Tây", dap_an: "B", giai_thich_hoac_goi_y: "Giai đoạn này đánh dấu sự bùng nổ của ý thức cá nhân, tư tưởng nhân đạo và nghệ thuật chữ Nôm." },
-      { giai_doan: "gd3", loai: "quiz", tieu_de: "Nữ sĩ nào được mệnh danh là “Bà chúa thơ Nôm”?", lua_chon_a: "Bà Huyện Thanh Quan", lua_chon_b: "Hồ Xuân Hương", lua_chon_c: "Đoàn Thị Điểm", lua_chon_d: "Sương Nguyệt Anh", dap_an: "B", giai_thich_hoac_goi_y: "Hồ Xuân Hương nổi tiếng với giọng thơ sắc sảo, đậm chất dân gian và tiếng nói bảo vệ phụ nữ." },
-      { giai_doan: "gd3", loai: "quiz", tieu_de: "Kiệt tác “Truyện Kiều” của Đại thi hào Nguyễn Du được viết bằng thể thơ nào?", lua_chon_a: "Thất ngôn bát cú Đường luật", lua_chon_b: "Song thất lục bát", lua_chon_c: "Lục bát", lua_chon_d: "Ngũ ngôn tứ tuyệt", dap_an: "C", giai_thich_hoac_goi_y: "Truyện Kiều gồm 3.254 câu thơ lục bát bằng chữ Nôm, đạt đến đỉnh cao nghệ thuật ngôn từ dân tộc." },
-      { giai_doan: "gd3", loai: "quiz", tieu_de: "Tác phẩm “Văn tế nghĩa sĩ Cần Giuộc” của Nguyễn Đình Chiểu ca ngợi hình tượng trung tâm nào?", lua_chon_a: "Người nông dân nghĩa sĩ yêu nước chống Pháp", lua_chon_b: "Người triều thần trung quân", lua_chon_c: "Người chinh phụ chờ chồng", lua_chon_d: "Người ẩn sĩ ở chốn sơn lâm", dap_an: "A", giai_thich_hoac_goi_y: "Lần đầu tiên trong văn học Việt Nam, người nông dân nghĩa sĩ trở thành tượng đài bi tráng bất tử." },
-
-      // GD4: Giao thời & Thơ mới (4 câu)
-      { giai_doan: "gd4", loai: "quiz", tieu_de: "Tác động trực tiếp nhất thúc đẩy hiện đại hóa văn học 1900–1945 là:", lua_chon_a: "Sự phát triển của chữ Quốc ngữ, báo chí và đô thị hóa", lua_chon_b: "Sự truyền miệng qua diễn xướng dân gian", lua_chon_c: "Hệ thống khoa cử chữ Hán mở rộng", lua_chon_d: "Hoàn cảnh chiến tranh sau năm 1975", dap_an: "A", giai_thich_hoac_goi_y: "Báo chí, in ấn và chữ Quốc ngữ tạo ra tầng lớp độc giả mới và nhu cầu đổi mới thi pháp." },
-      { giai_doan: "gd4", loai: "quiz", tieu_de: "Nhà văn nào tiêu biểu cho dòng văn học hiện thực phê phán 1930–1945 với hình tượng Chí Phèo?", lua_chon_a: "Thạch Lam", lua_chon_b: "Nam Cao", lua_chon_c: "Nguyễn Tuân", lua_chon_d: "Xuân Diệu", dap_an: "B", giai_thich_hoac_goi_y: "Nam Cao là bậc thầy viết về bi kịch bị tha hóa và khát vọng lương thiện của người nông dân." },
-      { giai_doan: "gd4", loai: "quiz", tieu_de: "Đóng góp lớn nhất về tư tưởng và cảm hứng của phong trào Thơ mới (1932–1945) là gì?", lua_chon_a: "Khẳng định sự trỗi dậy của cái “tôi” cá nhân", lua_chon_b: "Quay lại khuôn mẫu niêm luật Đường thi", lua_chon_c: "Chỉ viết về đề tài quân sự", lua_chon_d: "Sử dụng hoàn toàn chữ Hán", dap_an: "A", giai_thich_hoac_goi_y: "Thơ mới giải phóng cái tôi cá nhân với những cung bậc cảm xúc phong phú, tinh tế và hiện đại." },
-      { giai_doan: "gd4", loai: "quiz", tieu_de: "Ai được nhà phê bình Hoài Thanh mệnh danh là “nhà thơ mới nhất trong các nhà thơ mới”?", lua_chon_a: "Huy Cận", lua_chon_b: "Nguyễn Bính", lua_chon_c: "Xuân Diệu", lua_chon_d: "Chế Lan Viên", dap_an: "C", giai_thich_hoac_goi_y: "Xuân Diệu mang đến nguồn cảm xúc sống vội, khao khát giao cảm với đời rất mới mẻ trong Thơ mới." },
-
-      // GD5: Kháng chiến & Xây dựng (4 câu)
-      { giai_doan: "gd5", loai: "quiz", tieu_de: "Cảm hứng bao trùm văn học Việt Nam giai đoạn 1945–1975 là:", lua_chon_a: "Cái tôi cô đơn trước đô thị hiện đại", lua_chon_b: "Khuynh hướng sử thi và cảm hứng lãng mạn cách mạng", lua_chon_c: "Triết lí hiện sinh phương Tây", lua_chon_d: "Lối viết ước lệ cung đình", dap_an: "B", giai_thich_hoac_goi_y: "Văn học giai đoạn này gắn bó mật thiết với nhiệm vụ kháng chiến và xây dựng đất nước." },
-      { giai_doan: "gd5", loai: "quiz", tieu_de: "Tác giả của bài thơ “Tây Tiến” giàu vẻ đẹp bi tráng là ai?", lua_chon_a: "Chính Hữu", lua_chon_b: "Quang Dũng", lua_chon_c: "Tố Hữu", lua_chon_d: "Huy Cận", dap_an: "B", giai_thich_hoac_goi_y: "Quang Dũng viết “Tây Tiến” năm 1948 tại Phù Lưu Chanh khi nhớ về đơn vị cũ." },
-      { giai_doan: "gd5", loai: "quiz", tieu_de: "Tư tưởng cốt lõi xuyên suốt đoạn trích “Đất Nước” (Nguyễn Khoa Điềm) là gì?", lua_chon_a: "Đất Nước của các triều đại phong kiến", lua_chon_b: "Đất Nước của Nhân dân", lua_chon_c: "Đất Nước chỉ gắn với địa lí tự nhiên", lua_chon_d: "Đất Nước tách rời truyền thống văn hóa", dap_an: "B", giai_thich_hoac_goi_y: "Nguyễn Khoa Điềm khẳng định chính Nhân dân là người làm ra Đất Nước và giữ gìn bản sắc dân tộc." },
-      { giai_doan: "gd5", loai: "quiz", tieu_de: "Truyện ngắn “Vợ nhặt” của nhà văn Kim Lân lấy bối cảnh lịch sử nào?", lua_chon_a: "Chiến thắng Điện Biên Phủ 1954", lua_chon_b: "Nạn đói khủng khiếp năm 1945", lua_chon_c: "Thời kỳ bao cấp sau 1975", lua_chon_d: "Phong trào Thơ mới 1932", dap_an: "B", giai_thich_hoac_goi_y: "Giữa bối cảnh nạn đói 1945 bi thảm, tác phẩm vẫn tỏa sáng tình người và khát vọng sống." },
-
-      // GD6: Chuyển tiếp sau chiến tranh (4 câu)
-      { giai_doan: "gd6", loai: "quiz", tieu_de: "Xu hướng vận động quan trọng nhất của văn học Việt Nam giai đoạn 1975–1985 là gì?", lua_chon_a: "Bước chuyển từ khuynh hướng sử thi sang đời thường – thế sự", lua_chon_b: "Quay về thể loại hịch và cáo", lua_chon_c: "Chỉ viết thơ Đường luật", lua_chon_d: "Ngừng sáng tác văn xuôi", dap_an: "A", giai_thich_hoac_goi_y: "Sau chiến tranh, văn học bắt đầu nhìn sâu vào đời sống thường nhật và những trăn trở nhân sinh." },
-      { giai_doan: "gd6", loai: "quiz", tieu_de: "Tác phẩm “Chiếc thuyền ngoài xa” (1983) của Nguyễn Minh Châu gửi gắm bài học sâu sắc nào?", lua_chon_a: "Chỉ cần nhìn bề ngoài để đánh giá sự việc", lua_chon_b: "Cần có cái nhìn đa diện, nhiều chiều về cuộc sống và con người", lua_chon_c: "Nghệ thuật hoàn toàn tách rời đời sống", lua_chon_d: "Không nên chụp ảnh phong cảnh biển", dap_an: "B", giai_thich_hoac_goi_y: "Đằng sau vẻ đẹp toàn bích của chiếc thuyền trong sương là bi kịch đời thường cần sự thấu cảm." },
-      { giai_doan: "gd6", loai: "quiz", tieu_de: "Truyện ngắn “Bến quê” (Nguyễn Minh Châu) thức tỉnh con người điều gì?", lua_chon_a: "Chạy theo những chuyến đi xa hoa", lua_chon_b: "Trân trọng những giá trị bình dị, gần gũi và bền vững quanh mình", lua_chon_c: "Từ bỏ quê hương để lập nghiệp", lua_chon_d: "Sống khép kín không giao tiếp", dap_an: "B", giai_thich_hoac_goi_y: "Qua nhân vật Nhĩ, tác phẩm nhắc nhở ta đừng vì những điều vòng vèo mà quên đi giá trị đích thực." },
-      { giai_doan: "gd6", loai: "quiz", tieu_de: "Bài thơ “Nói với con” của nhà thơ Y Phương thể hiện sâu sắc chủ đề nào?", lua_chon_a: "Tình cảm gia đình ấm cúng và lòng tự hào về cội nguồn quê hương", lua_chon_b: "Cảnh sinh hoạt chốn đô thị hiện đại", lua_chon_c: "Phê phán thói hư tật xấu xã hội", lua_chon_d: "Miêu tả thiên nhiên mùa đông miền Bắc", dap_an: "A", giai_thich_hoac_goi_y: "Người cha dặn con luôn nhớ về cội nguồn gia đình và sức sống bền bỉ, nghĩa tình của “người đồng mình”." },
-
-      // GD7: Đổi mới & Đương đại (4 câu)
-      { giai_doan: "gd7", loai: "quiz", tieu_de: "Văn học Đổi mới ở Việt Nam chính thức mở đầu từ cột mốc lịch sử nào?", lua_chon_a: "Năm 1968", lua_chon_b: "Năm 1975", lua_chon_c: "Năm 1986 (Đại hội VI)", lua_chon_d: "Năm 2000", dap_an: "C", giai_thich_hoac_goi_y: "Công cuộc Đổi mới từ Đại hội VI (1986) đã cởi trói tư duy sáng tạo cho văn học đương đại." },
-      { giai_doan: "gd7", loai: "quiz", tieu_de: "Điểm nổi bật của đề thi Ngữ văn THPT 2027 theo Chương trình GDPT 2018 là:", lua_chon_a: "Chỉ kiểm tra học thuộc lòng tác phẩm SGK", lua_chon_b: "Sử dụng 100% ngữ liệu ngoài SGK, đánh giá năng lực đọc hiểu và viết", lua_chon_c: "Không còn phần Đọc hiểu", lua_chon_d: "Chỉ thi trắc nghiệm", dap_an: "B", giai_thich_hoac_goi_y: "Đề thi hướng tới đánh giá thực chất năng lực đọc hiểu văn bản mới và kỹ năng tạo lập văn bản nghị luận." },
-      { giai_doan: "gd7", loai: "quiz", tieu_de: "Vở kịch nổi tiếng “Hồn Trương Ba, da hàng thịt” mang triết lý sống toàn vẹn là của tác giả nào?", lua_chon_a: "Nguyễn Huy Thiệp", lua_chon_b: "Lưu Quang Vũ", lua_chon_c: "Bảo Ninh", lua_chon_d: "Ma Văn Kháng", dap_an: "B", giai_thich_hoac_goi_y: "Lưu Quang Vũ đặt ra bi kịch “bên trong một đằng, bên ngoài một nẻo” và khát vọng được là chính mình." },
-      { giai_doan: "gd7", loai: "quiz", tieu_de: "Đặc điểm nghệ thuật nổi bật của truyện ngắn đương đại sau năm 1986 là gì?", lua_chon_a: "Chỉ dùng một điểm nhìn duy nhất", lua_chon_b: "Kết thúc mở, đa dạng điểm nhìn và tăng tính đối thoại với độc giả", lua_chon_c: "Luôn kết thúc theo mô-típ cổ tích", lua_chon_d: "Không khai thác tâm lý nhân vật", dap_an: "B", giai_thich_hoac_goi_y: "Truyện ngắn đương đại đổi mới mạnh mẽ điểm nhìn trần thuật và để kết thúc mở gợi nhiều suy ngẫm." }
-    ];
+    function buildFullQuizBank() {
+      const bank = [];
+      // 1) 35 câu tổng quan tiến trình 7 giai đoạn (5 câu / giai đoạn)
+      STAGE_OVERVIEW_QUIZZES.forEach(sq => {
+        bank.push({
+          ...sq,
+          loai: "quiz",
+          tac_gia: "Tổng quan giai đoạn",
+          tac_pham: ""
+        });
+      });
+      // 2) 324 câu hỏi chuyên sâu theo từng tác giả – tác phẩm (81 tác phẩm × 4 câu)
+      Object.entries(MINDMAP).forEach(([gdId, authors]) => {
+        authors.forEach(a => {
+          a.works.forEach(w => {
+            const wqs = WORK_QUIZZES[w.title] || [];
+            wqs.forEach(wq => {
+              bank.push({
+                giai_doan: gdId,
+                loai: "quiz",
+                tac_gia: a.author,
+                tac_pham: w.title,
+                ...wq
+              });
+            });
+          });
+        });
+      });
+      return bank;
+    }
 
     // =========================================================================
     // 5. TRẠNG THÁI ỨNG DỤNG & CÁC HÀM XỬ LÝ
     // =========================================================================
-    let allQuizzes = [...DEFAULT_QUIZZES];
+    let allQuizzes = buildFullQuizBank();
     let currentStageId = "gd1";
     let selectedAuthorIdx = 0;
     let selectedWorkIdx = 0;
     let stageQuizCorrect = 0;
     let stageQuizTotal = 4;
 
-    // Trạng thái Đấu trường 12A5 (#game)
+    // Trạng thái Đấu trường 7 chặng Timeline (#game – 5 câu ngẫu nhiên/lượt)
+    const ROUND_SIZE = 5;
+    const ROUND_PASS = 4;
     let gameScore = 0;
     let gameStreak = 0;
-    let currentGameQ = null;
+    let gameRound = null; // { stageId, questions: [], idx: 0, answers: [], answeredCurrent: false, finished: false }
+    let passedStages = new Set();
     let wheelAngle = 0;
     let isSpinning = false;
-    let askedSet = new Set();
+    let askedByStage = {};
 
     function escapeHtml(str) {
       return (str || "").replace(/[&<>"']/g, m => ({
@@ -4964,15 +5156,46 @@
       });
     }
 
-    function pickRandomQuiz(stageId = null) {
+    function getQuizzesForWork(curWork, curAuthor, stageId) {
+      if (curWork && WORK_QUIZZES[curWork.title] && WORK_QUIZZES[curWork.title].length) {
+        return WORK_QUIZZES[curWork.title].slice(0, 4).map(wq => ({
+          giai_doan: stageId,
+          loai: "quiz",
+          tac_gia: curAuthor ? curAuthor.author : "",
+          tac_pham: curWork.title,
+          ...wq
+        }));
+      }
+      return getQuizzesByStage(stageId).slice(0, 4);
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickRandomRoundQuizzes(stageId, count = ROUND_SIZE) {
       let pool = getQuizzesByStage(stageId);
       if (!pool.length) pool = getQuizzesByStage(null);
-      if (!pool.length) return null;
-      let fresh = pool.filter(q => !askedSet.has(q.tieu_de));
-      if (!fresh.length) { askedSet.clear(); fresh = pool; }
-      const q = fresh[Math.floor(Math.random() * fresh.length)];
-      askedSet.add(q.tieu_de);
-      return q;
+      if (!pool.length) return [];
+      if (!askedByStage[stageId]) askedByStage[stageId] = new Set();
+      const used = askedByStage[stageId];
+
+      let fresh = shuffleArray(pool.filter(q => !used.has(q.tieu_de)));
+      let chosen = fresh.slice(0, count);
+
+      if (chosen.length < count) {
+        used.clear();
+        const chosenTitles = new Set(chosen.map(q => q.tieu_de));
+        const rest = shuffleArray(pool.filter(q => !chosenTitles.has(q.tieu_de)));
+        chosen = chosen.concat(rest.slice(0, count - chosen.length));
+      }
+      chosen.forEach(q => used.add(q.tieu_de));
+      return chosen;
     }
 
     function renderTabs() {
@@ -4997,7 +5220,6 @@
       sgkPageIdx = 0;
       sgkShowAllPages = false;
       history.replaceState(null, "", "#" + id);
-      if (id === "game" && !currentGameQ) currentGameQ = pickRandomQuiz(null);
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -5319,7 +5541,7 @@
       const authors = MINDMAP[stage.id] || [];
       const curAuthor = authors[selectedAuthorIdx] || authors[0];
       const curWork = (curAuthor && curAuthor.works[selectedWorkIdx]) || (curAuthor && curAuthor.works[0]);
-      const stageQuizzes = getQuizzesByStage(stage.id).slice(0, 4);
+      const stageQuizzes = getQuizzesForWork(curWork, curAuthor, stage.id);
       stageQuizCorrect = 0;
       stageQuizTotal = stageQuizzes.length;
 
@@ -5572,16 +5794,21 @@
             </div>
           </section>
 
-          <!-- MỤC 4: TỰ KIỂM TRA NHANH (TRẢI RỘNG TOÀN CHIỀU NGANG • MA TRẬN 2×2) -->
-          <section class="era-card span-full">
+          <!-- MỤC 4: TỰ KIỂM TRA NHANH THEO TÁC GIẢ & TÁC PHẨM ĐANG CHỌN (MA TRẬN 2×2) -->
+          <section class="era-card span-full" id="sectionQuickQuiz">
             <div class="card-head">
-              <h3>🧠 Tự kiểm tra nhanh</h3>
+              <h3>🧠 Tự kiểm tra nhanh theo tác phẩm</h3>
               <div class="quiz-toolbar">
                 <span class="quiz-progress-pill" id="stageQuizProgress">Đúng 0/${stageQuizTotal} câu</span>
                 <button class="btn-reset-quiz" onclick="resetStageQuizzes()">↻ Làm lại 4 câu</button>
                 <span class="step-pill">MỤC 4</span>
               </div>
             </div>
+            ${curAuthor && curWork ? `
+              <div class="quiz-work-banner">
+                <span>📌 Đang kiểm tra: <strong>${escapeHtml(curAuthor.author)}</strong> — <em>“${escapeHtml(curWork.title)}”</em></span>
+                <span class="quiz-work-tag">Tự động cập nhật khi đổi tác giả / tác phẩm</span>
+              </div>` : ""}
             <div class="quiz-grid-4">
               ${quizzesHtml}
             </div>
@@ -5636,14 +5863,64 @@
       ctx.fillText("QUAY", cx, cy + 4);
     }
 
+    function startStageRound(stageId) {
+      const qs = pickRandomRoundQuizzes(stageId, ROUND_SIZE);
+      if (!qs.length) {
+        showToast("Chưa có câu hỏi cho chủ đề này!");
+        return;
+      }
+      gameRound = {
+        stageId,
+        questions: qs,
+        idx: 0,
+        answers: new Array(qs.length).fill(null),
+        answeredCurrent: false,
+        finished: false
+      };
+      renderGameContent();
+      const c2 = document.getElementById("wheelCanvas");
+      if (c2) c2.style.transform = `rotate(${wheelAngle}deg)`;
+    }
+
+    function cancelCurrentRound() {
+      gameRound = null;
+      renderGameContent();
+      const c2 = document.getElementById("wheelCanvas");
+      if (c2) c2.style.transform = `rotate(${wheelAngle}deg)`;
+      showToast("Đã đặt lại lượt quay — sẵn sàng chọn chủ đề mới!");
+    }
+
+    function selectTimelineStageForRound(stageId) {
+      if (isSpinning) return;
+      if (gameRound && !gameRound.finished) {
+        showToast(`Hoàn thành đủ ${ROUND_SIZE} câu của chủ đề hiện tại (hoặc bấm Hủy lượt) trước khi đổi chặng!`);
+        return;
+      }
+      const idx = LIT_STAGES.findIndex(s => s.id === stageId);
+      if (idx >= 0) {
+        const sliceDeg = 360 / LIT_STAGES.length;
+        const targetOffset = 360 - (idx * sliceDeg + sliceDeg / 2);
+        wheelAngle += 360 * 2 + targetOffset - (wheelAngle % 360);
+      }
+      startStageRound(stageId);
+    }
+
     function spinWheel() {
       if (isSpinning) return;
+      if (gameRound && !gameRound.finished) {
+        showToast(`Hãy hoàn thành đủ ${ROUND_SIZE} câu hỏi ngẫu nhiên trong chủ đề hiện tại để vượt chặng!`);
+        return;
+      }
       isSpinning = true;
       const btn = document.getElementById("spinBtn");
       if (btn) btn.disabled = true;
 
-      const idx = Math.floor(Math.random() * LIT_STAGES.length);
-      const chosen = LIT_STAGES[idx];
+      // Ưu tiên quay vào các chặng chưa vượt qua (nếu đã qua cả 7 chặng thì quay ngẫu nhiên cả 7)
+      const remaining = LIT_STAGES.filter(s => !passedStages.has(s.id));
+      const candidates = remaining.length ? remaining : LIT_STAGES;
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      const idx = LIT_STAGES.findIndex(s => s.id === chosen.id);
+
       const sliceDeg = 360 / LIT_STAGES.length;
       const targetOffset = 360 - (idx * sliceDeg + sliceDeg / 2);
       wheelAngle += 360 * 5 + targetOffset - (wheelAngle % 360);
@@ -5653,24 +5930,29 @@
 
       setTimeout(() => {
         isSpinning = false;
-        currentGameQ = pickRandomQuiz(chosen.id);
-        renderGameContent();
-        const c2 = document.getElementById("wheelCanvas");
-        if (c2) c2.style.transform = `rotate(${wheelAngle}deg)`;
+        startStageRound(chosen.id);
+        showToast(`🎯 Trúng chủ đề: ${chosen.shortName} — Hoàn thành ${ROUND_SIZE} câu ngẫu nhiên để vượt chặng!`);
       }, 3250);
     }
 
     function nextRandomGameQ() {
-      currentGameQ = pickRandomQuiz(null);
-      renderGameContent();
-      const c2 = document.getElementById("wheelCanvas");
-      if (c2) c2.style.transform = `rotate(${wheelAngle}deg)`;
+      if (isSpinning) return;
+      if (gameRound && !gameRound.finished) {
+        showToast(`Bạn đang ở câu ${gameRound.idx + 1}/${gameRound.questions.length}. Hãy trả lời xong để qua lượt!`);
+        return;
+      }
+      const remaining = LIT_STAGES.filter(s => !passedStages.has(s.id));
+      const candidates = remaining.length ? remaining : LIT_STAGES;
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      startStageRound(chosen.id);
     }
 
     function checkGameQuiz(btn, chosen, correct) {
+      if (!gameRound || gameRound.answeredCurrent || gameRound.finished) return;
       const parent = btn.parentElement;
       parent.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
-      if (chosen === correct) {
+      const isCorrect = (chosen === correct);
+      if (isCorrect) {
         btn.classList.add("correct");
         gameScore += 10;
         gameStreak += 1;
@@ -5681,30 +5963,149 @@
           if (b.textContent.trim().startsWith(correct + ".")) b.classList.add("correct");
         });
       }
-      document.getElementById("scoreVal").textContent = gameScore;
-      document.getElementById("streakVal").textContent = gameStreak;
-      document.getElementById("gameExp").classList.add("show");
+      gameRound.answers[gameRound.idx] = { chosen, correct, isCorrect };
+      gameRound.answeredCurrent = true;
+
+      const scoreEl = document.getElementById("scoreVal");
+      const streakEl = document.getElementById("streakVal");
+      if (scoreEl) scoreEl.textContent = gameScore;
+      if (streakEl) streakEl.textContent = gameStreak;
+
+      const expEl = document.getElementById("gameExp");
+      if (expEl) expEl.classList.add("show");
+
+      const dotEl = document.getElementById(`rpDot-${gameRound.idx}`);
+      if (dotEl) {
+        dotEl.classList.remove("current");
+        dotEl.classList.add(isCorrect ? "ok" : "fail");
+        dotEl.textContent = `Câu ${gameRound.idx + 1} ${isCorrect ? "✓" : "✕"}`;
+      }
+
+      const nextBtn = document.getElementById("btnNextRoundQ");
+      if (nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.style.display = "inline-flex";
+      }
+      const roundScoreEl = document.getElementById("roundCorrectVal");
+      if (roundScoreEl) {
+        const curOk = gameRound.answers.filter(a => a && a.isCorrect).length;
+        roundScoreEl.textContent = `Đúng ${curOk}/${gameRound.questions.length} câu`;
+      }
+    }
+
+    function nextRoundQuestion() {
+      if (!gameRound || !gameRound.answeredCurrent) return;
+      if (gameRound.idx + 1 < gameRound.questions.length) {
+        gameRound.idx += 1;
+        gameRound.answeredCurrent = false;
+      } else {
+        gameRound.finished = true;
+        const okCount = gameRound.answers.filter(a => a && a.isCorrect).length;
+        if (okCount >= ROUND_PASS) {
+          passedStages.add(gameRound.stageId);
+        }
+      }
+      renderGameContent();
+      const c2 = document.getElementById("wheelCanvas");
+      if (c2) c2.style.transform = `rotate(${wheelAngle}deg)`;
     }
 
     function renderGameContent() {
       const stage = STAGES.find(s => s.id === "game");
       const totalQ = getQuizzesByStage(null).length;
-      if (!currentGameQ) currentGameQ = pickRandomQuiz(null);
+      const inProgress = Boolean(gameRound && !gameRound.finished);
 
-      let qHtml = `<p style="text-align:center;color:var(--muted);">Chưa có câu hỏi trong ngân hàng.</p>`;
-      if (currentGameQ) {
-        const q = currentGameQ;
-        const st = LIT_STAGES.find(s => s.id === (q.giai_doan || "").trim().toLowerCase()) || LIT_STAGES[0];
+      const timelineChipsHtml = LIT_STAGES.map(st => {
+        const stCount = getQuizzesByStage(st.id).length;
+        const isPassed = passedStages.has(st.id);
+        const isActive = Boolean(gameRound && gameRound.stageId === st.id && !gameRound.finished);
+        const statusTxt = isPassed ? "✅ Đã vượt qua" : (isActive ? "⏳ Đang thi (5 câu)" : `${stCount} câu`);
+        return `
+          <button class="gt-chip ${isPassed ? "passed" : ""} ${isActive ? "active" : ""}"
+                  style="--chip-color:${st.color};"
+                  onclick="selectTimelineStageForRound('${st.id}')"
+                  ${inProgress && !isActive ? "disabled" : ""}
+                  title="Chọn chặng ${escapeHtml(st.shortName)} (${stCount} câu hỏi)">
+            <span class="gt-chip-top"><span>${st.icon} ${escapeHtml(st.shortName)}</span></span>
+            <span class="gt-chip-sub">${escapeHtml(statusTxt)}</span>
+          </button>`;
+      }).join("");
+
+      let rightPanelHtml = "";
+      let rightPill = `5 CÂU / LƯỢT`;
+
+      if (!gameRound) {
+        rightPanelHtml = `
+          <div class="round-empty-box">
+            <div style="font-size:2rem;margin-bottom:8px;">🎡</div>
+            <p style="font-weight:700;color:var(--ink);margin-bottom:6px;">Bấm <strong>“Quay chọn chủ đề”</strong> hoặc chọn 1 trong 7 chặng Timeline phía trên!</p>
+            <p style="font-size:0.86rem;">Mỗi lượt quay vào một chủ đề, người chơi sẽ trả lời <strong>${ROUND_SIZE} câu hỏi ngẫu nhiên</strong> trong ngân hàng câu hỏi của chủ đề đó. Đạt từ <strong>${ROUND_PASS}/${ROUND_SIZE} câu đúng</strong> để chinh phục chặng!</p>
+          </div>`;
+      } else if (gameRound.finished) {
+        const st = LIT_STAGES.find(s => s.id === gameRound.stageId) || LIT_STAGES[0];
+        const okCount = gameRound.answers.filter(a => a && a.isCorrect).length;
+        const isPass = okCount >= ROUND_PASS;
+        rightPill = isPass ? "🏆 ĐÃ VƯỢT CHẶNG" : "🔄 THỬ LẠI";
+        const dotsHtml = gameRound.answers.map((a, i) =>
+          `<div class="rp-dot ${a && a.isCorrect ? "ok" : "fail"}">Câu ${i + 1} ${a && a.isCorrect ? "✓" : "✕"}</div>`
+        ).join("");
+        rightPanelHtml = `
+          <div class="round-summary-card ${isPass ? "passed" : "failed"}">
+            <span class="game-badge" style="background:${st.color};">${st.icon} ${escapeHtml(st.shortName)} • ${escapeHtml(st.period)}</span>
+            <div class="round-progress-bar">${dotsHtml}</div>
+            <div class="round-summary-score" style="color:${isPass ? "#164C24" : "#9A4A0B"};">${okCount} / ${gameRound.questions.length} câu đúng</div>
+            <p style="font-weight:700;margin-bottom:6px;color:${isPass ? "#164C24" : "#7C3B08"};">
+              ${isPass
+                ? `🎉 Xuất sắc! Bạn đã vượt qua chặng “${escapeHtml(st.shortName)}” (${passedStages.size}/7 chặng).`
+                : `💪 Cần đạt tối thiểu ${ROUND_PASS}/${ROUND_SIZE} câu đúng để vượt qua chặng “${escapeHtml(st.shortName)}”.`}
+            </p>
+            ${passedStages.size === 7 ? `<p style="font-weight:800;color:#B83240;margin-bottom:8px;">👑 CHÚC MỪNG BẠN ĐÃ CHINH PHỤC TRỌN VẸN CẢ 7 GIAI ĐOẠN VĂN HỌC VIỆT NAM!</p>` : ""}
+            <div class="game-actions" style="margin-top:12px;">
+              <button class="btn-primary" onclick="spinWheel()">🎡 Quay chặng tiếp theo</button>
+              <button class="btn-secondary" onclick="startStageRound('${st.id}')">🔄 Làm lại chặng này (5 câu mới)</button>
+            </div>
+          </div>`;
+      } else {
+        const st = LIT_STAGES.find(s => s.id === gameRound.stageId) || LIT_STAGES[0];
+        const q = gameRound.questions[gameRound.idx];
         const opts = [["A", q.lua_chon_a], ["B", q.lua_chon_b], ["C", q.lua_chon_c], ["D", q.lua_chon_d]].filter(o => o[1]);
         const ans = (q.dap_an || "").trim().toUpperCase();
-        qHtml = `
+        const curOk = gameRound.answers.filter(a => a && a.isCorrect).length;
+        const isLastQ = (gameRound.idx + 1 === gameRound.questions.length);
+        rightPill = `CÂU ${gameRound.idx + 1}/${gameRound.questions.length}`;
+
+        const dotsHtml = gameRound.questions.map((_, i) => {
+          const a = gameRound.answers[i];
+          if (a) return `<div class="rp-dot ${a.isCorrect ? "ok" : "fail"}" id="rpDot-${i}">Câu ${i + 1} ${a.isCorrect ? "✓" : "✕"}</div>`;
+          if (i === gameRound.idx) return `<div class="rp-dot current" id="rpDot-${i}">Câu ${i + 1}</div>`;
+          return `<div class="rp-dot" id="rpDot-${i}">Câu ${i + 1}</div>`;
+        }).join("");
+
+        const srcLabel = q.tac_pham
+          ? `📖 ${q.tac_gia ? q.tac_gia + " — " : ""}${q.tac_pham}`
+          : "📚 Tổng quan giai đoạn";
+
+        rightPanelHtml = `
           <div class="quiz-item" style="border-left:4px solid ${st.color};">
-            <span class="game-badge" style="background:${st.color};">${st.icon} ${escapeHtml(st.shortName)} • ${escapeHtml(st.period)}</span>
-            <div class="quiz-q">${escapeHtml(q.tieu_de)}</div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+              <div>
+                <span class="game-badge" style="background:${st.color};">${st.icon} ${escapeHtml(st.shortName)} • ${escapeHtml(st.period)}</span>
+                <span class="round-source-tag">${escapeHtml(srcLabel)}</span>
+              </div>
+              <span class="quiz-progress-pill" id="roundCorrectVal">Đúng ${curOk}/${gameRound.questions.length} câu</span>
+            </div>
+            <div class="round-progress-bar">${dotsHtml}</div>
+            <div class="quiz-q">Câu ${gameRound.idx + 1}/${gameRound.questions.length}: ${escapeHtml(q.tieu_de)}</div>
             <div class="quiz-opts">
               ${opts.map(([l, t]) => `<button class="quiz-opt" onclick="checkGameQuiz(this, '${l}', '${ans}')"><strong>${l}.</strong> ${escapeHtml(t)}</button>`).join("")}
             </div>
             <div class="quiz-exp" id="gameExp"><strong>Giải thích:</strong> ${escapeHtml(q.giai_thich_hoac_goi_y || "Đáp án đúng là " + ans + ".")}</div>
+            <div class="round-nav-row">
+              <button class="btn-reset-quiz" onclick="cancelCurrentRound()" title="Hủy lượt 5 câu hiện tại để quay chủ đề khác">✕ Hủy lượt</button>
+              <button class="btn-primary" id="btnNextRoundQ" onclick="nextRoundQuestion()" disabled style="display:inline-flex;align-items:center;gap:6px;">
+                ${isLastQ ? "🏁 Xem kết quả chặng (5/5)" : `Câu tiếp theo (${gameRound.idx + 2}/${gameRound.questions.length}) →`}
+              </button>
+            </div>
           </div>`;
       }
 
@@ -5716,17 +6117,26 @@
           <div class="tags">${stage.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div>
         </section>
 
-        <div class="scoreboard">
+        <div class="scoreboard four-cols">
           <div class="score-box"><span class="lbl">Ngân hàng câu hỏi</span><span class="val">${totalQ}</span></div>
+          <div class="score-box"><span class="lbl">Chặng đã vượt qua</span><span class="val" id="passedVal">${passedStages.size}/7</span></div>
           <div class="score-box"><span class="lbl">Điểm số</span><span class="val" id="scoreVal">${gameScore}</span></div>
           <div class="score-box"><span class="lbl">Chuỗi trả lời đúng</span><span class="val" id="streakVal">${gameStreak}</span></div>
         </div>
+
+        <section class="game-timeline-card">
+          <div class="game-timeline-head">
+            <span>🗺️ Tiến trình chinh phục 7 dòng Timeline Văn học Việt Nam</span>
+            <span class="game-timeline-rule">Luật chơi: Trả lời ${ROUND_SIZE} câu ngẫu nhiên / chặng (đúng ≥ ${ROUND_PASS}/${ROUND_SIZE} để vượt qua)</span>
+          </div>
+          <div class="game-timeline-track">${timelineChipsHtml}</div>
+        </section>
 
         <div class="content-grid">
           <section class="era-card">
             <div class="card-head">
               <h3>🎡 Vòng quay 7 giai đoạn</h3>
-              <span class="step-pill">QUAY NGAY</span>
+              <span class="step-pill">${inProgress ? "ĐANG THI" : "QUAY NGAY"}</span>
             </div>
             <div class="wheel-wrap">
               <div class="wheel-stage">
@@ -5734,18 +6144,20 @@
                 <canvas id="wheelCanvas" width="264" height="264"></canvas>
               </div>
               <div class="game-actions">
-                <button class="btn-primary" id="spinBtn" onclick="spinWheel()">🎡 Quay chọn câu hỏi</button>
-                <button class="btn-secondary" onclick="nextRandomGameQ()">🎲 Đổi câu ngẫu nhiên</button>
+                <button class="btn-primary" id="spinBtn" onclick="spinWheel()" ${inProgress ? "disabled" : ""}>
+                  ${inProgress ? `⏳ Đang làm câu ${gameRound.idx + 1}/${gameRound.questions.length}` : "🎡 Quay chọn chủ đề (5 câu)"}
+                </button>
+                <button class="btn-secondary" onclick="nextRandomGameQ()" ${inProgress ? "disabled" : ""}>🎲 Lượt ngẫu nhiên 5 câu</button>
               </div>
             </div>
           </section>
 
           <section class="era-card">
             <div class="card-head">
-              <h3>❓ Thử thách hiện tại</h3>
-              <span class="step-pill">+10 ĐIỂM</span>
+              <h3>❓ Thử thách chủ đề (5 câu ngẫu nhiên)</h3>
+              <span class="step-pill">${rightPill}</span>
             </div>
-            ${qHtml}
+            ${rightPanelHtml}
           </section>
         </div>
       `;
@@ -5791,7 +6203,7 @@
     async function loadGoogleSheet() {
       const status = document.getElementById("syncStatus");
       if (!SHEET_CSV_URL || !SHEET_CSV_URL.startsWith("http")) {
-        status.textContent = "SGK Ngữ văn 10–11–12 • KNTT";
+        status.textContent = `SGK Ngữ văn 10–11–12 • ${allQuizzes.length} câu hỏi`;
         return;
       }
       try {
@@ -5800,13 +6212,12 @@
         const csv = await res.text();
         const parsed = parseCSV(csv).filter(r => r.giai_doan && r.loai === "quiz" && r.tieu_de);
         if (parsed.length) {
-          allQuizzes = parsed;
-          if (currentStageId === "game") currentGameQ = pickRandomQuiz(null);
-          status.textContent = `SGK Ngữ văn 10–11–12 • ${parsed.length} câu hỏi`;
+          allQuizzes = buildFullQuizBank().concat(parsed);
+          status.textContent = `SGK Ngữ văn 10–11–12 • ${allQuizzes.length} câu hỏi`;
           render();
         }
       } catch (e) {
-        status.textContent = "SGK Ngữ văn 10–11–12 • KNTT";
+        status.textContent = `SGK Ngữ văn 10–11–12 • ${allQuizzes.length} câu hỏi`;
       }
     }
 
